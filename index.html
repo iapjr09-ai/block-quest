@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ciudad Libre</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    touch-action: none;
+}
+
+body {
+    background: #111;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+#game {
+    width: 100vw;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+    background: #43864b;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    background: #000a;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+#minimap {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 110px;
+    height: 110px;
+    background: #222;
+    border: 3px solid white;
+    border-radius: 10px;
+}
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 25px;
+}
+
+#joystick {
+    width: 115px;
+    height: 115px;
+    background: #ffffff40;
+    border: 3px solid white;
+    border-radius: 50%;
+    position: relative;
+}
+
+#stick {
+    width: 45px;
+    height: 45px;
+    background: #ffffffcc;
+    border-radius: 50%;
+    position: absolute;
+    top: 32px;
+    left: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.btn {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 3px solid white;
+    color: white;
+    font-weight: bold;
+    background: #222b;
+    font-size: 13px;
+}
+
+.btn:active {
+    background: #777;
+}
+
+#menu {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#101b30dd, #050505ee);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+}
+
+#menu h1 {
+    font-size: 38px;
+    color: #43d9ff;
+    margin-bottom: 12px;
+}
+
+#menu p {
+    margin-bottom: 25px;
+}
+
+#start {
+    padding: 16px 45px;
+    background: #19a8dc;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#save {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+#exit {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 6;
+    padding: 9px;
+    background: #222b;
+    color: white;
+    border: 1px solid white;
+    border-radius: 8px;
+}
+
+@media (orientation: portrait) {
+    #game::after {
+        content: "GIRA TU IPHONE EN HORIZONTAL";
+        position: absolute;
+        inset: 0;
+        background: #101827;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-size: 23px;
+        font-weight: bold;
+        z-index: 20;
+        padding: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+    <canvas id="city"></canvas>
+
+    <div id="hud">
+        <div>🚗 CIUDAD LIBRE</div>
+        <div>💰 Dinero: <span id="money">500</span> €</div>
+        <div>⭐ Nivel: <span id="level">1</span></div>
+        <div>🚘 Velocidad: <span id="speed">0</span> km/h</div>
+    </div>
+
+    <canvas id="minimap"></canvas>
+
+    <div id="controls">
+
+        <div id="joystick">
+            <div id="stick"></div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn" id="brake">FRENO</button>
+            <button class="btn" id="gas">ACELERAR</button>
+        </div>
+
+    </div>
+
+    <button id="exit">MENÚ</button>
+
+    <div id="menu">
+        <h1>CIUDAD LIBRE</h1>
+        <p>Explora la ciudad. Conduce. Completa misiones.</p>
+        <button id="start">JUGAR</button>
+        <div id="save">Partida preparada</div>
+    </div>
+
+</div>
